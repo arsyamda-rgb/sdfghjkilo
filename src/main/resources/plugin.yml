@@ -1,0 +1,40 @@
+name: ReviveMe
+version: 1.1.0
+main: dev.reviveme.ReviveMe
+api-version: '1.16'
+description: Players go down instead of dying. Teammates revive them by sneaking next to them.
+commands:
+  reviveme:
+    description: ReviveMe main command
+    usage: /<command> [help|reload|revive [player]]
+  menyerah:
+    description: Menyerah saat knock (mati)
+    usage: /<command>
+  gendong:
+    description: Gendong pemain yang knock di dekatmu (ketik lagi untuk menurunkan)
+    usage: /<command>
+permissions:
+  reviveme.revive:
+    description: Revive yourself with /reviveme revive
+    default: op
+  reviveme.revive.others:
+    description: Revive other players with /reviveme revive <player>
+    default: op
+  reviveme.reload:
+    description: Reload the configuration
+    default: op
+  reviveme.shutdown:
+    description: Players with this permission are never downed (they die normally)
+    default: false
+  reviveme.reviving:
+    description: Revive downed players by sneaking (only checked if permissions.revivePlayerEnablePermission is true)
+    default: false
+  reviveme.victim:
+    description: Can be downed and revived (only checked if permissions.reviveVictimEnablePermission is true)
+    default: false
+  reviveme.itemsteal:
+    description: Open the inventory of a downed player (only checked if permissions.itemStealPlayer is true)
+    default: false
+  reviveme.carry:
+    description: Carry downed players with /gendong
+    default: true

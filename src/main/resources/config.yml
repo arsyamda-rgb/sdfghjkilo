@@ -1,0 +1,123 @@
+# ReviveMe configuration
+# Colors: use & codes. Placeholders: <PLAYER> <VICTIM> <TIME> <STATUS> <BAR> <DEATHTIME> <INVULNERABILITY>
+
+# Seconds a reviver must keep sneaking next to a downed player.
+relivingTime: 10
+# Max distance (blocks) between reviver and downed player.
+reviveRange: 2.0
+# Right-click a downed player to open their inventory.
+itemSteal: false
+
+# World filters. A world must pass both filters to allow downing.
+disableWorldsEnable: false
+enableWorldsEnable: false
+disableWorlds: []
+enableWorlds: []
+
+info:
+  scoreboard: true
+  # Big title shown the whole time a player is down (removed completely on revive).
+  title: true
+
+messages:
+  downed: '&cKamu knock. Tunggu teman, atau ketik &f/menyerah&c.'
+  reliving:
+    player: '&aYou are reviving &2<VICTIM>&a.'
+    victim: '&2<PLAYER>&a is reviving you.'
+  revivedSuccessfully:
+    player: '&aYou have successfully revived &2<VICTIM>&a.'
+    victim: '&aYou have been revived by &2<PLAYER>&a.'
+  cancelReliving:
+    player: '&cYou stopped reviving &4<VICTIM>&c.'
+    victim: '&c<PLAYER> has stopped reviving you.'
+  shotDown:
+    player: '&aYou have shot down <VICTIM>'
+    victim: '&c<PLAYER> has shot you down.'
+  revivedByCommand: '&aYou have been revived.'
+  revivedByCommandSender: '&aYou revived &2<VICTIM>&a.'
+  notDowned: '&c<PLAYER> is not down.'
+  playerNotFound: '&cPlayer <PLAYER> not found.'
+  noPermission: '&cYou do not have permission.'
+  usage: '&cUsage: /reviveme [help|reload|revive [player]]'
+  reload: '&aThe configuration was successfully reloaded.'
+  playersOnly: '&cHanya pemain yang bisa memakai command ini.'
+  menyerah:
+    done: '&cKamu menyerah.'
+    notDowned: '&cKamu tidak sedang knock.'
+  gendong:
+    carrying: '&aKamu menggendong &2<VICTIM>&a. Ketik &f/gendong&a lagi untuk menurunkan.'
+    carriedVictim: '&a<PLAYER> menggendongmu.'
+    released: '&eKamu menurunkan &6<VICTIM>&e.'
+    releasedVictim: '&e<PLAYER> menurunkanmu.'
+    noTarget: '&cTidak ada pemain knock di dekatmu.'
+    selfDowned: '&cKamu sedang knock, tidak bisa menggendong.'
+    failed: '&cTidak bisa menggendong sekarang.'
+  blockedCommand: '&cYou cannot use this command in your current state.'
+  help:
+    - '&6/reviveme help &7- show this help'
+    - '&6/reviveme reload &7- reload configuration'
+    - '&6/reviveme revive &7- revive yourself'
+    - '&6/reviveme revive <player> &7- revive another player'
+
+permissions:
+  # true = reviver needs reviveme.reviving
+  revivePlayerEnablePermission: false
+  # true = player needs reviveme.victim to be downed
+  reviveVictimEnablePermission: false
+  # true = needs reviveme.itemsteal to open a downed player's inventory
+  itemStealPlayer: false
+
+# Commands a downed player cannot use (no slash, lowercase). "*" blocks everything.
+# /reviveme and /menyerah are always allowed.
+commandBlacklist:
+  - home
+  - homes
+  - spawn
+  - warp
+  - back
+  - tp
+  - tpa
+  - tpaccept
+  - tpahere
+  - rtp
+  - essentials:home
+  - essentials:spawn
+  - essentials:tpa
+  - essentials:tpaccept
+  - essentials:back
+
+delays:
+  # Seconds until a downed player dies.
+  deathDelay: 90
+  # Seconds a downed player cannot be hurt by other entities.
+  invulnerabilityDelay: 30
+
+# Max distance (blocks) to pick up a downed player with /gendong.
+carryRange: 3.0
+
+# Hold sneak while down to give up. Off by default: players use /menyerah instead.
+EnableForceDeath: false
+forceDeathHoldTime: 3
+
+scoreboard:
+  title: '&4&l[&c&lRevive&f&lMe&4&l]'
+  status: '&fStatus: '
+  waiting: '&cWaiting'
+  reliving: '&aReliving'
+  deathIn: '&fDeath in &a<TIME>'
+  invulnerableFor: '&fInvulnerable for &a<TIME>'
+  vulnerable: '&cVulnerable'
+
+playersConfig:
+  # Walk speed while down (vanilla default is 0.2).
+  speed: 0.04
+
+# Placeholders: <STATUS> <BAR> <DEATHTIME> <INVULNERABILITY>
+title:
+  title: '&c&lKNOCKED'
+  subTitle: '&7Tunggu teman, atau &f/menyerah'
+
+# true = a Totem of Undying in hand triggers before the player goes down.
+totem-first: false
+# Health after revive. Value <= 1 is a fraction of max health, above 1 is raw health points.
+relivedHealth: 0.5
